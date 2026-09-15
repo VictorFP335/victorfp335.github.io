@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "43505439011",
+    "project_id": "calorifit---tcc",
+    "storage_bucket": "calorifit---tcc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:43505439011:android:5e0b4bdbfc7b9a588dbc96",
+        "android_client_info": {
+          "package_name": "com.calorifit.calorifit"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDq1nc2tL3XANVWhpjHAGRF52ZcYtXs3ac"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

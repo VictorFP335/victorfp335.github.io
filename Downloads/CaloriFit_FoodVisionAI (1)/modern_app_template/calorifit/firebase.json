@@ -1,0 +1,39 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "calorifit---tcc",
+          "appId": "1:43505439011:android:5e0b4bdbfc7b9a588dbc96",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "calorifit---tcc",
+          "configurations": {
+            "android": "1:43505439011:android:5e0b4bdbfc7b9a588dbc96",
+            "ios": "1:43505439011:ios:46b5fbbafffc57a48dbc96",
+            "macos": "1:43505439011:ios:46b5fbbafffc57a48dbc96",
+            "web": "1:43505439011:web:c62b85af9604d5b28dbc96",
+            "windows": "1:43505439011:web:67d42443eaae46e18dbc96"
+          }
+        }
+      }
+    }
+  },
+  "hosting": {
+    "public": "build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}
