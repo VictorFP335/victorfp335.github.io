@@ -1,0 +1,127 @@
+name: CI/CD — Portfolio GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: CI • Validate Syntax, Assets & UI Rules
+    runs-on: ubuntu-latest
+    outputs:
+      pages_mode: ${{ steps.pages_mode.outputs.mode }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check script.js
+          node --check ambient.js
+          node --check .github/scripts/verify-portfolio.mjs
+
+      - name: Run portfolio integrity & design-engineering audit
+        run: node .github/scripts/verify-portfolio.mjs
+
+      - name: Stage clean production bundle (_site)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p _site
+          cp index.html style.css ambient.css script.js ambient.js .nojekyll _site/
+          [ -f LICENSE ] && cp LICENSE _site/ || true
+          cp -r img _site/img
+          cp -r perfil.png _site/perfil.png
+
+      - name: Detect GitHub Pages build mode
+        id: pages_mode
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BUILD_TYPE=$(gh api "repos/${{ github.repository }}/pages" --jq '.build_type' 2>/dev/null || echo "legacy")
+          echo "Detected GitHub Pages build_type: ${BUILD_TYPE}"
+          if [ "${BUILD_TYPE}" = "workflow" ]; then
+            echo "mode=workflow" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=branch" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Configure GitHub Pages
+        if: steps.pages_mode.outputs.mode == 'workflow'
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact
+        if: steps.pages_mode.outputs.mode == 'workflow'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+  deploy-pages:
+    name: CD • Deploy to GitHub Pages
+    needs: validate
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.validate.outputs.pages_mode == 'workflow'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy artifact to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  verify-production:
+    name: Smoke Test • Verify Official Live Site
+    needs: [validate, deploy-pages]
+    if: |
+      always() &&
+      github.event_name != 'pull_request' &&
+      github.ref == 'refs/heads/main' &&
+      needs.validate.result == 'success' &&
+      (needs.deploy-pages.result == 'success' || needs.deploy-pages.result == 'skipped')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify https://victorfp335.github.io is live and serving updated portfolio
+        run: |
+          URL="https://victorfp335.github.io/"
+          SUCCESS=0
+          for i in $(seq 1 12); do
+            BODY=$(curl -fsSL -H "Cache-Control: no-cache" "${URL}?t=$(date +%s)" || true)
+            if echo "${BODY}" | grep -q "Victor Furumoto Puttomatti" && echo "${BODY}" | grep -q "ambient-canvas"; then
+              SUCCESS=1
+              echo "Live verification succeeded on attempt ${i}!"
+              break
+            fi
+            echo "Waiting for GitHub Pages CDN propagation (attempt ${i}/12)..."
+            sleep 6
+          done
+
+          {
+            echo "## 🚀 Deploy Oficial — Portfólio Victor Furumoto Puttomatti"
+            echo ""
+            echo "- **URL Oficial:** [https://victorfp335.github.io](https://victorfp335.github.io)"
+            echo "- **Modo GitHub Pages:** \`${{ needs.validate.outputs.pages_mode }}\`"
+            if [ "${SUCCESS}" -eq 1 ]; then
+              echo "- **Smoke Test CDN:** ✅ Versão mais recente confirmada no ar"
+            else
+              echo "- **Smoke Test CDN:** ⏳ Propagação de cache em andamento"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

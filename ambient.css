@@ -1,0 +1,211 @@
+/* ==========================================================================
+   Ambient Spatial Data & Light Field + Smoked-Glass Surface Harmony
+   Emil Kowalski Design-Engineering Craft (Linear / Vercel / Raycast ethos)
+   ========================================================================== */
+
+:root {
+  /* Smoked-glass surface tuning: cards float over the living lattice
+     while preserving crisp AAA/AA+ typographic contrast */
+  --bg-surface: rgba(17, 18, 22, 0.76);
+  --bg-surface-elevated: rgba(22, 24, 30, 0.86);
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.155);
+  --highlight-top: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  /* Ambient light tokens (restrained alpha, never loud neon) */
+  --ambient-ice: rgba(96, 165, 250, 0.105);
+  --ambient-ice-mid: rgba(96, 165, 250, 0.046);
+  --ambient-indigo: rgba(129, 140, 248, 0.075);
+  --ambient-indigo-mid: rgba(129, 140, 248, 0.032);
+  --ambient-emerald: rgba(52, 211, 153, 0.056);
+  --ambient-emerald-mid: rgba(52, 211, 153, 0.022);
+}
+
+/* Delegate atmospheric lighting from static body::before to .ambient-stage */
+body::before {
+  display: none;
+}
+
+/* Ensure content & footer sit cleanly above the fixed ambient stage */
+.container,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   1. Fixed Backdrop Stage
+   ========================================================================== */
+.ambient-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  background-color: var(--bg-canvas, #09090b);
+  contain: strict;
+}
+
+/* ==========================================================================
+   2. GPU-Composited Breathing Aurora Orbs (Zero runtime CSS blur() cost)
+   ========================================================================== */
+.ambient-aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* Primary cool ice-blue field crowning the upper editorial axis */
+.ambient-orb--ice {
+  top: -24vh;
+  left: 6vw;
+  width: min(74vw, 880px);
+  height: min(74vw, 880px);
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--ambient-ice) 0%,
+    var(--ambient-ice-mid) 38%,
+    rgba(96, 165, 250, 0.012) 64%,
+    transparent 78%
+  );
+  animation: ambient-drift-ice 26s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+}
+
+/* Secondary slate-indigo counter-field on the right flank */
+.ambient-orb--indigo {
+  top: 12vh;
+  right: -14vw;
+  width: min(66vw, 800px);
+  height: min(66vw, 800px);
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--ambient-indigo) 0%,
+    var(--ambient-indigo-mid) 40%,
+    rgba(129, 140, 248, 0.008) 65%,
+    transparent 78%
+  );
+  animation: ambient-drift-indigo 32s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+}
+
+/* Subtle emerald harmonic field echoing active People Analytics status */
+.ambient-orb--emerald {
+  bottom: -22vh;
+  left: -12vw;
+  width: min(64vw, 760px);
+  height: min(64vw, 760px);
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--ambient-emerald) 0%,
+    var(--ambient-emerald-mid) 40%,
+    rgba(52, 211, 153, 0.006) 64%,
+    transparent 76%
+  );
+  animation: ambient-drift-emerald 36s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+}
+
+/* ==========================================================================
+   3. Interactive Spatial Lattice Canvas, Vignette & Anti-Banding Micro-Grain
+   ========================================================================== */
+.ambient-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Soft peripheral framing so the lattice dissolves into deep obsidian edges */
+.ambient-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 88% 82% at 50% 38%,
+    transparent 48%,
+    rgba(9, 9, 11, 0.42) 84%,
+    rgba(9, 9, 11, 0.76) 100%
+  );
+}
+
+/* Ultra-fine SVG fractalNoise overlay (alpha 0.024) eliminates 8-bit gradient banding */
+.ambient-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.024;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 160px 160px;
+}
+
+/* ==========================================================================
+   4. Smoked-Glass Surface Harmony for Cards & Controls
+   ========================================================================== */
+.spotlight-card,
+.experience-card,
+.project-card,
+.skill-group,
+.contact-card,
+.linkedin-banner {
+  background-color: #111216;
+  background-color: var(--bg-surface);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .spotlight-card,
+  .filter-tabs,
+  .status-badge {
+    backdrop-filter: blur(10px) saturate(135%);
+    -webkit-backdrop-filter: blur(10px) saturate(135%);
+  }
+}
+
+/* ==========================================================================
+   5. GPU-Only Transform Keyframes (No layout/paint triggers)
+   ========================================================================== */
+@keyframes ambient-drift-ice {
+  0% {
+    transform: translate3d(-2vw, 0vh, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(5vw, 4vh, 0) scale(1.06);
+  }
+}
+
+@keyframes ambient-drift-indigo {
+  0% {
+    transform: translate3d(0vw, -2vh, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(-6vw, 5vh, 0) scale(0.97);
+  }
+}
+
+@keyframes ambient-drift-emerald {
+  0% {
+    transform: translate3d(-1vw, 1vh, 0) scale(0.98);
+  }
+  100% {
+    transform: translate3d(6vw, -4vh, 0) scale(1.05);
+  }
+}
+
+/* ==========================================================================
+   6. Reduced Motion Compliance (Static Architectural Backdrop)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb--ice,
+  .ambient-orb--indigo,
+  .ambient-orb--emerald {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+}

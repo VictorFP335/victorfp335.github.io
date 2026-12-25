@@ -1,179 +1,998 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Victor Furumoto Puttomatti | Ciência de Dados</title>
-  <meta name="description" content="Portfólio acadêmico de Ciência de Dados e Inteligência Artificial">
-  <meta name="author" content="Victor">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#09090b">
+  <title>Victor Furumoto Puttomatti — Ciência de Dados &amp; Inteligência Artificial</title>
+  <meta name="description" content="Portfólio acadêmico e profissional de Victor Furumoto Puttomatti — Ciência de Dados, Inteligência Artificial, Sistemas Multiagentes e People Analytics.">
+  <meta name="author" content="Victor Furumoto Puttomatti">
+
+  <script>document.documentElement.classList.add('js-ready');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ambient.css">
+  <script src="ambient.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 <body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
 
-<header>
-  <img src="perfil.png/perfil.png" alt="Foto de Victor" class="profile-pic"> 
-  <h1>Victor Furumoto Puttomatti</h1>
-  <p>Ciência de Dados & Inteligência Artificial</p>
-</header>
-
-<nav>
-  <a href="#sobre">Sobre</a>
-  <a href="#experiencia">Experiência</a>
-  <a href="#projetos">Projetos</a>
-  <a href="#habilidades">Habilidades</a>
-  <a href="#contato">Contato</a>
-</nav>
-
-<section id="sobre">
-  <h2>Sobre mim</h2>
-  <p>
-    Sou estudante de Ciência de Dados e Inteligência Artificial, com foco em análise de dados,
-    aprendizado de máquina e projetos acadêmicos aplicados.
-  </p>
-</section>
-
-<section id="experiencia">
-  <h2>Experiência Profissional</h2>
-
-<div class="experience-card">
-  <h3>PUC-Campinas</h3>
-  <span class="role">Monitor de Banco de Dados • Jan/2025 – Dez/2025</span>
-
-  <p>
-    Atuação como monitor acadêmico na disciplina de Banco de Dados, auxiliando alunos
-    na compreensão de conceitos fundamentais como modelagem relacional,
-    normalização e consultas SQL.
-  </p>
-
-  <p>
-    Suporte prático na elaboração de exercícios, resolução de dúvidas técnicas e
-    apoio em projetos envolvendo criação e manipulação de bancos de dados.
-    Contribuição para o fortalecimento do aprendizado em estruturas de dados
-    e fundamentos de sistemas gerenciadores de banco de dados.
-  </p>
-
-  <div class="tech-tags">
-    <span>SQL</span>
-    <span>Modelagem Relacional</span>
-    <span>MySQL</span>
-    <span>MongoDB- PyMongo</span>
- </div>
-</div>
-
-  <div class="experience-card">
-    <h3>CPFL Energia</h3>
-    <span class="role">People Analytics • Jan/2026 – Atual</span>
-    <p>
-      Atuação na área de People Analytics apoiando decisões estratégicas de Recursos Humanos por meio da análise de dados.
-      Desenvolvimento de dashboards e relatórios para acompanhamento de indicadores como turnover, absenteísmo e desempenho.
-    </p>
-
-    <p>
-      Experiência com tratamento e organização de bases de dados, aplicação de análise exploratória e geração de insights
-      para otimização de processos internos e apoio à tomada de decisão baseada em dados.
-    </p>
-</section>
-
-<section id="habilidades">
-  <h2>Tecnologias</h2>
-  <ul class="skills">
-    <li>Python</li>
-    <li>Pandas</li>
-    <li>NumPy</li>
-    <li>Matplotlib</li>
-    <li>Scikit-learn</li>
-    <li>SQL / MySQL</li>
-    <li>Google Colab</li>
-    <li>Git</li>
-    <li>Power BI</li>
-    <li>Excel</li>
-  </ul>
-</section>
-
-<h2 id="projetos">Projetos Acadêmicos e Profissionais</h2>
-
-<div class="cards">
-
-  <div class="card">
-    <h3>Larlocker</h3>
-    <p>
-      Projeto acadêmico focado em organização e gerenciamento de dados,
-      aplicando conceitos de modelagem, persistência e análise.
-    </p>
-    <span>Python • Banco de Dados • Modelagem</span>
+  <!-- Ambient Spatial Data & Light Field -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="ambient-aurora">
+      <span class="ambient-orb ambient-orb--ice"></span>
+      <span class="ambient-orb ambient-orb--indigo"></span>
+      <span class="ambient-orb ambient-orb--emerald"></span>
+    </div>
+    <canvas id="ambient-canvas" class="ambient-canvas"></canvas>
+    <div class="ambient-vignette"></div>
+    <div class="ambient-grain"></div>
   </div>
 
-  <div class="card">
-    <h3>Algoritmo de Recomendação de Jogos</h3>
-    <p>
-      Desenvolvimento de um sistema de recomendação baseado em preferências
-      do usuário e similaridade entre jogos.
-    </p>
-    <span>Python • Ciência de Dados • Algoritmos</span>
-  </div>
+  <header class="site-header" style="--stagger: 0;">
+    <nav class="pill-nav" aria-label="Navegação principal">
+      <div class="nav-list" data-nav-list>
+        <span class="nav-hover-pill" data-nav-hover aria-hidden="true"></span>
+        <span class="nav-active-pill" data-nav-active aria-hidden="true"></span>
+        <a href="#sobre" class="nav-link is-active" data-nav-link>Sobre</a>
+        <a href="#experiencia" class="nav-link" data-nav-link>Experiência</a>
+        <a href="#projetos" class="nav-link" data-nav-link>Projetos</a>
+        <a href="#publicacoes" class="nav-link" data-nav-link>Publicações</a>
+        <a href="#habilidades" class="nav-link" data-nav-link>Habilidades</a>
+        <a href="#contato" class="nav-link" data-nav-link>Contato</a>
+      </div>
+    </nav>
+  </header>
 
-  <div class="card">
-    <h3>Calorifit (Cloud)</h3>
-    <p>
-      Aplicação para cálculo e análise de calorias integrada a serviços
-      em nuvem para armazenamento e processamento de dados.
-    </p>
-    <span>Python • Cloud Computing • Dados</span>
-  </div>
+  <main id="conteudo-principal" class="container">
+    <!-- Hero / Sobre -->
+    <section id="sobre" class="hero-section" aria-labelledby="hero-title">
+      <div class="hero-identity" style="--stagger: 1;">
+        <div class="avatar-frame">
+          <img
+            src="perfil.png/perfil.png"
+            alt="Foto de Victor Furumoto Puttomatti"
+            class="profile-pic"
+            width="84"
+            height="84"
+            fetchpriority="high"
+          >
+        </div>
+        <div class="status-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Atualmente em People Analytics <span class="status-sep">•</span> CPFL Energia</span>
+        </div>
+      </div>
 
-  <div class="card">
-    <h3>Visão Computacional – Emotions</h3>
-    <p>
-      Classificação de emoções em imagens utilizando técnicas de visão
-      computacional e aprendizado profundo.
-    </p>
-    <span>OpenCV • Deep Learning • IA</span>
-  </div>
+      <div class="hero-heading" style="--stagger: 2;">
+        <h1 id="hero-title">Victor Furumoto Puttomatti</h1>
+        <p class="hero-subtitle">Ciência de Dados &amp; Inteligência Artificial • PUC-Campinas</p>
+      </div>
 
-  <div class="card">
-    <h3>Aplicativo BOA- Cronograma do Estudante </h3>
-    <p>
-      Aplicativo desenvolvido para ajudar estudantes a organizar seus cronogramas de estudos.
-    </p>
-    <span>Python • Figma </span>
-  </div>
+      <p class="hero-bio" style="--stagger: 3;">
+        Estudante de Ciência de Dados e Inteligência Artificial na PUC-Campinas, com foco em análise de dados,
+        aprendizado de máquina, sistemas multiagentes, visão computacional, NLP e projetos aplicados.
+      </p>
 
-  <div class="card">
-    <h3>Aplicativo de Saude</h3>
-    <p>
-      Aplicativo para monitoramento de saúde, incluindo funcionalidades de registro de atividades físicas e alimentação.
-    </p>
-    <span>C </span>
-  </div>
+      <div class="hero-actions" style="--stagger: 4;">
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-copy-email="victorfp335@gmail.com"
+          aria-label="Copiar endereço de e-mail victorfp335@gmail.com"
+        >
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2.5"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+          <span class="btn-label" data-default-label="Copiar e-mail" data-copied-label="E-mail copiado">Copiar e-mail</span>
+        </button>
 
-  <div class="card">
-    <h3>Alice IA</h3>
-    <p>
-      Desenvolvimento de um assistente virtual inteligente para tarefas
-      cotidianas, utilizando processamento de linguagem natural.
-    </p>
-    <span>Python • NLP • IA</span>
-  </div>
+        <a
+          href="https://www.linkedin.com/in/victor-furumoto-puttomatti-149569271/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"></path>
+          </svg>
+          <span>LinkedIn</span>
+          <svg class="icon-external" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
 
+        <a
+          href="https://github.com/VictorFP335?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0.5C5.65 0.5 0.5 5.65 0.5 12c0 5.08 3.29 9.39 7.86 10.91 0.58 0.11 0.79-0.25 0.79-0.56 0-0.28-0.01-1.02-0.02-2-3.2 0.7-3.88-1.54-3.88-1.54-0.52-1.33-1.28-1.68-1.28-1.68-1.05-0.71 0.08-0.7 0.08-0.7 1.16 0.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36 0.96 0.1-0.75 0.4-1.25 0.73-1.54-2.55-0.29-5.24-1.28-5.24-5.69 0-1.26 0.45-2.29 1.19-3.09-0.12-0.29-0.52-1.46 0.11-3.05 0 0 0.97-0.31 3.18 1.18a11.07 11.07 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18 0.63 1.59 0.23 2.76 0.12 3.05 0.74 0.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68 0.41 0.36 0.78 1.06 0.78 2.14 0 1.54-0.01 2.79-0.01 3.17 0 0.31 0.21 0.68 0.8 0.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35 0.5 12 0.5Z"></path>
+          </svg>
+          <span>GitHub</span>
+          <span class="btn-counter">38</span>
+          <svg class="icon-external" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+      </div>
+    </section>
 
-  <div class="card">
-    <h3>Battefiled 6 Servidor para o grupo BFBrasil </h3>
-    <p>
-      Servidor dedicado para o grupo BFBrasil no jogo Battlefiled 6.
-    </p>
-    <span>Typescript • Servidor • Jogo Mod</span>
-  </div>
-</div>
+    <!-- Experiência Profissional -->
+    <section id="experiencia" class="section reveal-section" aria-labelledby="titulo-experiencia">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">01 / Trajetória</span>
+          <h2 id="titulo-experiencia">Experiência Profissional</h2>
+        </div>
+      </div>
 
-<section id="contato">
-  <h2>Contato</h2>
-  <p>GitHub: <a href="https://github.com/VictorFP335" target="_blank">VictorFP335</a></p>
-  <h2>Email</h2>
-    <p>victorfp335@gmail.com</p>
-</section>
-  
-<footer>
-  <p>© 2025 - Victor Furumoto Puttomatti</p>
-</footer>
+      <div class="experience-list">
+        <article class="experience-card spotlight-card">
+          <div class="experience-top">
+            <div class="experience-brand">
+              <div class="logo-badge logo-badge--square">
+                <img src="img/logo-cpfl-energia-4096.png" alt="Logo da CPFL Energia" loading="lazy">
+              </div>
+              <div class="experience-titles">
+                <h3>CPFL Energia</h3>
+                <span class="experience-role">People Analytics</span>
+              </div>
+            </div>
+            <span class="experience-period experience-period--current">
+              <span class="period-dot" aria-hidden="true"></span>
+              <time datetime="2026-01">Jan 2026</time> – Atual
+            </span>
+          </div>
 
+          <div class="experience-body">
+            <p>
+              Atuação na área de People Analytics apoiando decisões estratégicas de Recursos Humanos por meio da análise de dados.
+              Desenvolvimento de dashboards e relatórios para acompanhamento de indicadores como turnover, absenteísmo e desempenho.
+            </p>
+            <p>
+              Experiência com tratamento e organização de bases de dados, aplicação de análise exploratória e geração de insights
+              para otimização de processos internos e apoio à tomada de decisão baseada em dados.
+            </p>
+          </div>
+
+          <div class="tech-tags" aria-label="Áreas de atuação na CPFL Energia">
+            <span>People Analytics</span>
+            <span>Dashboards &amp; Relatórios</span>
+            <span>Análise Exploratória</span>
+            <span>Indicadores de RH</span>
+          </div>
+        </article>
+
+        <article class="experience-card spotlight-card">
+          <div class="experience-top">
+            <div class="experience-brand">
+              <div class="logo-badge logo-badge--wide">
+                <img src="img/puc-campinas.jpg" alt="Logo da PUC-Campinas" loading="lazy">
+              </div>
+              <div class="experience-titles">
+                <h3>PUC-Campinas</h3>
+                <span class="experience-role">Monitor de Banco de Dados</span>
+              </div>
+            </div>
+            <span class="experience-period">
+              <time datetime="2025-01">Jan 2025</time> – <time datetime="2025-12">Dez 2025</time>
+            </span>
+          </div>
+
+          <div class="experience-body">
+            <p>
+              Atuação como monitor acadêmico na disciplina de Banco de Dados, auxiliando alunos
+              na compreensão de conceitos fundamentais como modelagem relacional,
+              normalização e consultas SQL.
+            </p>
+            <p>
+              Suporte prático na elaboração de exercícios, resolução de dúvidas técnicas e
+              apoio em projetos envolvendo criação e manipulação de bancos de dados.
+              Contribuição para o fortalecimento do aprendizado em estruturas de dados
+              e fundamentos de sistemas gerenciadores de banco de dados.
+            </p>
+          </div>
+
+          <div class="tech-tags" aria-label="Tecnologias utilizadas na monitoria da PUC-Campinas">
+            <span>SQL</span>
+            <span>Modelagem Relacional</span>
+            <span>MySQL</span>
+            <span>MongoDB • PyMongo</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projetos Públicos do GitHub -->
+    <section id="projetos" class="section reveal-section" aria-labelledby="titulo-projetos">
+      <div class="section-header section-header--split">
+        <div>
+          <span class="section-eyebrow">02 / Repositórios Públicos</span>
+          <h2 id="titulo-projetos">Projetos em Destaque no GitHub</h2>
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="Filtrar projetos por categoria" data-filter-tabs>
+          <span class="filter-active-pill" data-filter-pill aria-hidden="true"></span>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            class="filter-tab is-active"
+            data-filter="todos"
+          >
+            <span>Todos</span>
+            <span class="filter-count">12</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="filter-tab"
+            data-filter="ia-dados"
+          >
+            <span>IA &amp; Dados</span>
+            <span class="filter-count">6</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="filter-tab"
+            data-filter="web-mobile"
+          >
+            <span>Web &amp; Mobile</span>
+            <span class="filter-count">3</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="filter-tab"
+            data-filter="sistemas-mlops"
+          >
+            <span>Sistemas &amp; MLOps</span>
+            <span class="filter-count">3</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="projects-grid" data-projects-grid>
+        <!-- 1. NBA Draft War Room -->
+        <article class="project-card spotlight-card" data-category="ia-dados">
+          <div class="project-meta">
+            <span class="project-domain">Sistemas Multiagentes • IA</span>
+            <div class="project-links">
+              <span class="star-badge" aria-label="2 estrelas no GitHub">★ 2</span>
+              <a
+                href="https://github.com/VictorFP335/NBA-DRAFT-Multiagentes-"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-action-link"
+                aria-label="Ver repositório NBA Draft War Room no GitHub"
+              >
+                <span>Código</span>
+                <svg class="icon-external" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3>
+            <a href="https://github.com/VictorFP335/NBA-DRAFT-Multiagentes-" target="_blank" rel="noopener noreferrer" class="project-title-link">
+              NBA Draft War Room (2017–2019)
+            </a>
+          </h3>
+          <p>
+            Sistema autônomo de scouting esportivo que simula a deliberação executiva do Draft da NBA por meio de agentes especialistas com prompts conflitantes e consenso deliberativo.
+          </p>
+          <div class="tech-tags">
+            <span>Multi-Agent AI</span>
+            <span>JavaScript</span>
+            <span>Prompt Engineering</span>
+            <span>Sports Analytics</span>
+          </div>
+        </article>
+
+        <!-- 2. APP-clima -->
+        <article class="project-card spotlight-card" data-category="web-mobile">
+          <div class="project-meta">
+            <span class="project-domain">PWA • AI SDK</span>
+            <div class="project-links">
+              <span class="star-badge" aria-label="1 estrela no GitHub">★ 1</span>
+              <a
+                href="https://my-projectwww.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-action-link project-action-link--live"
+                aria-label="Abrir demonstração online do aplicativo Clima"
+              >
+                <span>Demo</span>
+                <svg class="icon-external" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+              <a
+                href="https://github.com/VictorFP335/APP-clima"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-action-link"
+                aria-label="Ver repositório APP-clima no GitHub"
+              >
+                <span>Código</span>
+                <svg class="icon-external" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3>
+            <a href="https://github.com/VictorFP335/APP-clima" target="_blank" rel="noopener noreferrer" class="project-title-link">
+              Clima — Previsão em Tempo Real &amp; IA
+            </a>
+          </h3>
+          <p>
+            Aplicativo web instalável (PWA) para consulta meteorológica global via Open-Meteo, com fuso horário local IANA, painel de capitais e assistente inteligente integrado via Vercel AI SDK.
+          </p>
+          <div class="tech-tags">
+            <span>JavaScript</span>
+            <span>Vercel AI SDK</span>
+            <span>PWA</span>
+            <span>Open-Meteo</span>
+          </div>
+        </article>
+
+        <!-- 3. Trabalho Final NLP -->
+        <article class="project-card spotlight-card" data-category="ia-dados">
+          <div class="project-meta">
+            <span class="project-domain">NLP • Deep Learning</span>
+            <div class="project-links">
+              <a
+                href="https://github.com/VictorFP335/Trabalho-Final---NLP"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-action-link"
+                aria-label="Ver repositório Game On, Hate Off no GitHub"
+              >
+                <span>Código</span>
+                <svg class="icon-external" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3>
+            <a href="https://github.com/VictorFP335/Trabalho-Final---NLP" target="_blank" rel="noopener noreferrer" class="project-title-link">
+              Game On, Hate Off — Toxicidade em Jogos
+            </a>
+          </h3>
+          <p>
+            Extensão experimental de pesquisa (ACM Games) para detecção de toxicidade em chats multiplayer utilizando DistilBERT multilíngue (104 idiomas), janela temporal ponderada e toxicidade implícita.
+          </p>
+          <div class="tech-tags">
+            <span>Python</span>
+            <span>DistilBERT</span>
+            <span>NLP</span>
+            <span>Jupyter</span>
+          </div>
+        </article>
+
+        <!-- 4. Visão Computacional Fotovoltaicas -->
+        <article class="project-card spotlight-card" data-category="ia-dados">
+          <div class="project-meta">
+            <span class="project-domain">Visão Computacional</span>
+            <div class="project-links">
+              <a
+                href="https://github.com/VictorFP335/Projeto-2--Vis-o-Computacional"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-action-link"
+                aria-label="Ver repositório Detecção de Defeitos em Células Fotovoltaicas no GitHub"
+              >
+                <span>Código</span>
+                <svg class="icon-external" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3>
+            <a href="https://github.com/VictorFP335/Projeto-2--Vis-o-Computacional" target="_blank" rel="noopener noreferrer" class="project-title-link">
+              Defeitos em Células Fotovoltaicas (ResNet50)
+            </a>
+          </h3>
+          <p>
+            Classificação industrial da severidade de defeitos em painéis solares a partir de imagens de eletroluminescência (ELPV Dataset) aplicando Transfer Learning com ResNet50.
+          </p>
+          <div class="tech-tags">
+            <span>Python</span>
+            <span>ResNet50</span>
+            <span>Transfer Learning</span>
+            <span>Deep Learning</span>
+          </div>
+        </article>
+
+        <!-- 5. BCB Indicadores -->
+        <article class="project-card spotlight-card" data-category="web-mobile">
+          <div class="project-meta">
+            <span class="project-domain">Mobile • Finanças</span>
+            <div class="project-links">
+              <a
+                href="https://github.com/VictorFP335/T1---Monitor-de-Indicadores-Econ-micos"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-action-link"
+                aria-label="Ver repositório BCB Indicadores no GitHub"
+              >
+                <span>Código</span>
+                <svg class="icon-external" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3>
+            <a href="https://github.com/VictorFP335/T1---Monitor-de-Indicadores-Econ-micos" target="_blank" rel="noopener noreferrer" class="project-title-link">
+              BCB Indicadores — Monitor Econômico
+            </a>
+          </h3>
+          <p>
+            Aplicativo mobile em Flutter integrado ao Firebase Cloud Firestore para visualização e acompanhamento de indicadores econômicos do Banco Central do Brasil (SELIC e IPCA).
+          </p>
+          <div class="tech-tags">
+            <span>Flutter</span>
+            <span>Dart</span>
+            <span>Cloud Firestore</span>
+            <span>Firebase</span>
+          </div>
+        </article>
+
+        <!-- 6. ML Pipeline -->
+        <article class="project-card spotlight-card" data-category="sistemas-mlops">
+          <div class="project-meta">
+            <span class="project-domain">MLOps • Automação</span>
+            <div class="project-links">
+              <a
+                href="https://github.com/VictorFP335/ml-pipeline"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-action-link"
+                aria-label="Ver repositório ML Pipeline no GitHub"
+              >
+                <span>Código</span>
+                <svg class="icon-external" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3>
+            <a href="https://github.com/VictorFP335/ml-pipeline" target="_blank" rel="noopener noreferrer" class="project-title-link">
+              ML Pipeline Automatizado com CI/CD
+            </a>
+          </h3>
+          <p>
+            Workflow de MLOps no GitHub Actions que treina modelos de Regressão Logística com divisão estratificada a cada push e publica relatórios automatizados de acurácia, precisão, recall e F1-score.
+          </p>
+          <div class="tech-tags">
+            <span>Python</span>
+            <span>Scikit-learn</span>
+            <span>GitHub Actions</span>
+            <span>MLOps</span>
+          </div>
+        </article>
+
+        <!-- 7. Pokédex Provider -->
+        <article class="project-card spotlight-card" data-category="web-mobile">
+          <div class="project-meta">
+            <span class="project-domain">Mobile • Arquitetura</span>
+            <div class="project-links">
+              <a
+                href="https://github.com/VictorFP335/Pokedex"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-action-link"
+                aria-label="Ver repositório Pokédex no GitHub"
+              >
+                <span>Código</span>
+                <svg class="icon-external" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3>
+            <a href="https://github.com/VictorFP335/Pokedex" target="_blank" rel="noopener noreferrer" class="project-title-link">
+              Pokédex &amp; PokéBattle Reativa
+            </a>
+          </h3>
+          <p>
+            Aplicativo Flutter com painel de batalha interativo (controle reativo de HP, XP e níveis), desacoplando o gerenciamento de estado da árvore de widgets via Provider e ChangeNotifier.
+          </p>
+          <div class="tech-tags">
+            <span>Flutter</span>
+            <span>Dart</span>
+            <span>Provider</span>
+            <span>Firebase Hosting</span>
+          </div>
+        </article>
+
+        <!-- 8. Assistente Alice IA -->
+        <article class="project-card spotlight-card" data-category="ia-dados">
+          <div class="project-meta">
+            <span class="project-domain">IA Conversacional</span>
+            <div class="project-links">
+              <span class="star-badge" aria-label="1 estrela no GitHub">★ 1</span>
+              <a
+                href="https://github.com/VictorFP335/Assistente-Alice-IA"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-action-link"
+                aria-label="Ver repositório Assistente Alice IA no GitHub"
+              >
+                <span>Código</span>
+                <svg class="icon-external" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3>
+            <a href="https://github.com/VictorFP335/Assistente-Alice-IA" target="_blank" rel="noopener noreferrer" class="project-title-link">
+              Alice IA — Assistente Virtual
+            </a>
+          </h3>
+          <p>
+            Assistente virtual conversacional desenvolvida em Python e integrada à API da OpenAI para automação e respostas em linguagem natural no cotidiano.
+          </p>
+          <div class="tech-tags">
+            <span>Python</span>
+            <span>OpenAI API</span>
+            <span>NLP</span>
+          </div>
+        </article>
+
+        <!-- 9. DOOM Docker -->
+        <article class="project-card spotlight-card" data-category="sistemas-mlops">
+          <div class="project-meta">
+            <span class="project-domain">Containers • Web</span>
+            <div class="project-links">
+              <a
+                href="https://github.com/VictorFP335/Doom-Docker"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-action-link"
+                aria-label="Ver repositório Doom-Docker no GitHub"
+              >
+                <span>Código</span>
+                <svg class="icon-external" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3>
+            <a href="https://github.com/VictorFP335/Doom-Docker" target="_blank" rel="noopener noreferrer" class="project-title-link">
+              DOOM em Container Docker no Browser
+            </a>
+          </h3>
+          <p>
+            Empacotamento enxuto do clássico DOOM em container Docker acessível diretamente pelo navegador web, demonstrando portabilidade e otimização de imagens para aplicações gráficas legadas.
+          </p>
+          <div class="tech-tags">
+            <span>Docker</span>
+            <span>Dockerfile</span>
+            <span>WebAssembly</span>
+          </div>
+        </article>
+
+        <!-- 10. Servidor de Monitoramento -->
+        <article class="project-card spotlight-card" data-category="sistemas-mlops">
+          <div class="project-meta">
+            <span class="project-domain">Redes • Telemetria</span>
+            <div class="project-links">
+              <a
+                href="https://github.com/VictorFP335/Servidor-de-Monitoramento"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-action-link"
+                aria-label="Ver repositório Servidor de Monitoramento no GitHub"
+              >
+                <span>Código</span>
+                <svg class="icon-external" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3>
+            <a href="https://github.com/VictorFP335/Servidor-de-Monitoramento" target="_blank" rel="noopener noreferrer" class="project-title-link">
+              Servidor de Monitoramento de Recursos
+            </a>
+          </h3>
+          <p>
+            Arquitetura cliente-servidor em Python para monitoramento em tempo real de CPU e memória com psutil, gerenciamento de múltiplos clientes simultâneos e timeout automático por inatividade.
+          </p>
+          <div class="tech-tags">
+            <span>Python</span>
+            <span>Sockets</span>
+            <span>psutil</span>
+          </div>
+        </article>
+
+        <!-- 11. Análise Cesta Básica & LoL Gaming -->
+        <article class="project-card spotlight-card" data-category="ia-dados">
+          <div class="project-meta">
+            <span class="project-domain">Análise Exploratória</span>
+            <div class="project-links">
+              <a
+                href="https://github.com/VictorFP335/Lol-Analise-Data-Gaming"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-action-link"
+                aria-label="Ver repositório Lol-Analise-Data-Gaming no GitHub"
+              >
+                <span>LoL Data</span>
+                <svg class="icon-external" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+              <a
+                href="https://github.com/VictorFP335/VictorFP335-Dados-de-Cesta-Basica"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-action-link"
+                aria-label="Ver repositório Dados de Cesta Básica no GitHub"
+              >
+                <span>Cesta Básica</span>
+                <svg class="icon-external" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3>
+            <a href="https://github.com/VictorFP335/VictorFP335-Dados-de-Cesta-Basica" target="_blank" rel="noopener noreferrer" class="project-title-link">
+              Estudos de Dados — Cesta Básica &amp; Gaming
+            </a>
+          </h3>
+          <p>
+            Análises exploratórias e modelagem em Python e Jupyter investigando indicadores socioeconômicos de cesta básica e telemetria competitiva em partidas de League of Legends.
+          </p>
+          <div class="tech-tags">
+            <span>Python</span>
+            <span>Pandas</span>
+            <span>Jupyter</span>
+            <span>Data Analytics</span>
+          </div>
+        </article>
+
+        <!-- 12. Larlocker & Calorifit -->
+        <article class="project-card spotlight-card" data-category="ia-dados">
+          <div class="project-meta">
+            <span class="project-domain">Banco de Dados • Web</span>
+            <div class="project-links">
+              <span class="star-badge" aria-label="1 estrela no GitHub">★ 1</span>
+              <a
+                href="https://github.com/VictorFP335/Projeto_Fitness"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-action-link"
+                aria-label="Ver repositório Calorifit no GitHub"
+              >
+                <span>Calorifit</span>
+                <svg class="icon-external" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+              <a
+                href="https://github.com/VictorFP335/LARLOCKER-PI"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-action-link"
+                aria-label="Ver repositório Larlocker no GitHub"
+              >
+                <span>Larlocker</span>
+                <svg class="icon-external" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3>
+            <a href="https://github.com/VictorFP335/LARLOCKER-PI" target="_blank" rel="noopener noreferrer" class="project-title-link">
+              Larlocker &amp; Calorifit — Sistemas Integradores
+            </a>
+          </h3>
+          <p>
+            Projetos integradores aplicando modelagem relacional, persistência em SQL e interfaces web em Python para organização estruturada de dados e acompanhamento de métricas de saúde.
+          </p>
+          <div class="tech-tags">
+            <span>Python</span>
+            <span>SQL</span>
+            <span>Modelagem Relacional</span>
+            <span>Web</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="projects-footer">
+        <a
+          href="https://github.com/VictorFP335?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary"
+        >
+          <span>Explorar todos os 38 repositórios públicos no GitHub</span>
+          <svg class="icon-external" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Publicações & Atividade no LinkedIn -->
+    <section id="publicacoes" class="section reveal-section" aria-labelledby="titulo-publicacoes">
+      <div class="section-header section-header--split">
+        <div>
+          <span class="section-eyebrow">03 / LinkedIn</span>
+          <h2 id="titulo-publicacoes">Publicações &amp; Artigos Técnicos</h2>
+        </div>
+
+        <a
+          href="https://www.linkedin.com/in/victor-furumoto-puttomatti-149569271/recent-activity/all/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-compact btn-secondary"
+        >
+          <span>Ver feed completo no LinkedIn</span>
+          <svg class="icon-external" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <div class="linkedin-banner spotlight-card">
+        <div class="linkedin-banner-main">
+          <div class="linkedin-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"></path>
+            </svg>
+            <span>linkedin.com/in/victor-furumoto-puttomatti-149569271</span>
+          </div>
+          <h3>Estudos de caso, projetos aplicados e trajetória acadêmica</h3>
+          <p>
+            No LinkedIn compartilho aprendizados práticos sobre People Analytics na CPFL Energia, experimentos com sistemas multiagentes de IA, visão computacional, processamento de linguagem natural e projetos desenvolvidos na graduação em Ciência de Dados e IA na PUC-Campinas.
+          </p>
+          <div class="tech-tags">
+            <span>People Analytics</span>
+            <span>Sistemas Multiagentes</span>
+            <span>Machine Learning</span>
+            <span>Visão Computacional &amp; NLP</span>
+          </div>
+        </div>
+
+        <div class="linkedin-banner-cta">
+          <a
+            href="https://www.linkedin.com/in/victor-furumoto-puttomatti-149569271/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            <span>Conectar no LinkedIn</span>
+            <svg class="icon-external" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Habilidades / Tecnologias -->
+    <section id="habilidades" class="section reveal-section" aria-labelledby="titulo-habilidades">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">04 / Stack</span>
+          <h2 id="titulo-habilidades">Tecnologias &amp; Ferramentas</h2>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-group spotlight-card">
+          <div class="skill-group-header">
+            <div class="skill-group-title">
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18"></path>
+                  <path d="m19 9-5 5-4-4-3 3"></path>
+                </svg>
+              </span>
+              <h3>Ciência de Dados &amp; Inteligência Artificial</h3>
+            </div>
+            <span class="skill-count">08</span>
+          </div>
+
+          <ul class="skill-pills">
+            <li>Python</li>
+            <li>Pandas</li>
+            <li>NumPy</li>
+            <li>Scikit-learn</li>
+            <li>Matplotlib</li>
+            <li>NLP • DistilBERT</li>
+            <li>Visão Computacional • ResNet</li>
+            <li>Jupyter &amp; Google Colab</li>
+          </ul>
+        </div>
+
+        <div class="skill-group spotlight-card">
+          <div class="skill-group-header">
+            <div class="skill-group-title">
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                  <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
+                </svg>
+              </span>
+              <h3>Dados, BI, Mobile &amp; Engenharia</h3>
+            </div>
+            <span class="skill-count">08</span>
+          </div>
+
+          <ul class="skill-pills">
+            <li>SQL / MySQL</li>
+            <li>MongoDB • PyMongo</li>
+            <li>Firebase • Firestore</li>
+            <li>Power BI</li>
+            <li>Excel</li>
+            <li>Flutter / Dart</li>
+            <li>Docker</li>
+            <li>Git &amp; GitHub Actions</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="section reveal-section" aria-labelledby="titulo-contato">
+      <div class="contact-card spotlight-card">
+        <div class="contact-intro">
+          <span class="section-eyebrow">05 / Contato</span>
+          <h2 id="titulo-contato">Contato</h2>
+          <p>
+            Aberto a conexões, projetos aplicados e oportunidades em Ciência de Dados,
+            Inteligência Artificial e People Analytics.
+          </p>
+        </div>
+
+        <div class="contact-channels">
+          <div class="contact-row">
+            <div class="contact-row-info">
+              <span class="contact-label">E-mail</span>
+              <span class="contact-value">victorfp335@gmail.com</span>
+            </div>
+            <div class="contact-row-actions">
+              <button
+                type="button"
+                class="btn btn-compact btn-primary"
+                data-copy-email="victorfp335@gmail.com"
+                aria-label="Copiar e-mail victorfp335@gmail.com"
+              >
+                <span class="icon-swap" aria-hidden="true">
+                  <svg class="icon-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2.5"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <svg class="icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                <span class="btn-label" data-default-label="Copiar" data-copied-label="Copiado">Copiar</span>
+              </button>
+              <a
+                href="mailto:victorfp335@gmail.com"
+                class="btn btn-compact btn-ghost"
+                aria-label="Abrir cliente de e-mail para victorfp335@gmail.com"
+              >
+                <span>Enviar</span>
+                <svg class="icon-external" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <a
+            href="https://www.linkedin.com/in/victor-furumoto-puttomatti-149569271/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-row contact-row--link"
+          >
+            <div class="contact-row-info">
+              <span class="contact-label">LinkedIn</span>
+              <span class="contact-value">in/victor-furumoto-puttomatti-149569271</span>
+            </div>
+            <span class="contact-link-badge">
+              <span>Conectar</span>
+              <svg class="icon-external" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </span>
+          </a>
+
+          <a
+            href="https://github.com/VictorFP335?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-row contact-row--link"
+          >
+            <div class="contact-row-info">
+              <span class="contact-label">GitHub</span>
+              <span class="contact-value">github.com/VictorFP335</span>
+            </div>
+            <span class="contact-link-badge">
+              <span>38 repos</span>
+              <svg class="icon-external" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Victor Furumoto Puttomatti</p>
+      <p class="footer-meta">Ciência de Dados &amp; Inteligência Artificial • PUC-Campinas</p>
+    </div>
+  </footer>
+
+  <!-- Sonner-inspired toast region -->
+  <div
+    id="toast-region"
+    class="toast-region"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+  ></div>
 </body>
 </html>
